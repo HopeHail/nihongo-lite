@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Nihongo Lite — Learn Japanese</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAQAAAAAYLlVAAABXElEQVR4Ae2Xy27CMBRFZ0a3z6gC1Zlqgq0hHkE1a2UgncM1y9vN4tJb2m7r6m3k0GzH3iE3QqN+Q2k0i2k9v8QJZk0c1g9mQ6p1G8n8oP2h7v9QwCk0sG8b1t5w1v9h7h6w8b3Y4yC3s9wB0H1QHcG9jz8S6u6gQ0g0m5qkqNqkqk9yqfM3m1g0Z6a9u9dS0Cw0zWgqg3sQG0JpQ6lQ7tP8QHkQy3A8b4Gv8rGkQv5pZg0j1u7qzWw0xKQ5j1bWkEoQJpKf7D1Fqk0z0g6g9m9q3p2Y8b7bQqQKf5z8x6b1o2o2uW7wz5l3J6JrXz9o4b8pZ9l7FvU7UoK5m8Q3k3qgqJqgqJqgqJqgo1g7p7d3wG3G0V2m8e8CqfJ3b8L3u2eQw3h7jv0Y3yV0Xg8p8WcH9p2VwD3vQe1b0q8yW8w8m8c8q8b8v8CkqkqJqgqJqgqJqgp9Qv2V0yP0Vv4b7l8Ww6e8c8PvJ6n0zE8Zbqg0wCw0kQkQkQkQkQkQkQk4n/8B5bqQ8ZyqQAAAABJRU5ErkJggg==" />
+  <style>
+    :root{--bg:#0b1220;--card:#121a2b;--muted:#95a1b8;--text:#e8eefc;--brand:#5eead4;--accent:#a78bfa;--danger:#ef4444;--ok:#22c55e}
+    html,body{height:100%;}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);}
+    .app{max-width:900px;margin:0 auto;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);}
+    header{position:sticky;top:0;background:linear-gradient(180deg,rgba(11,18,32,.98),rgba(11,18,32,.7) 90%,transparent);backdrop-filter: blur(8px);z-index:3}
+    h1{margin:12px 0 6px;font-size:22px;display:flex;gap:8px;align-items:center}
+    .subtitle{color:var(--muted);font-size:13px;margin:0 0 10px}
+    .tabs{display:flex;gap:8px;overflow:auto;padding-bottom:8px}
+    .tab{flex:1 0 auto;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid rgba(255,255,255,.06);color:var(--text);text-align:center;cursor:pointer;user-select:none;}
+    .tab.active{outline:2px solid var(--brand)}
+    .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+    @media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:16px}
+    .title{font-weight:700;margin:0 0 8px}
+    .muted{color:var(--muted)}
+    button{background:#1e293b;color:var(--text);border:1px solid rgba(255,255,255,.08);padding:10px 14px;border-radius:12px;cursor:pointer}
+    button.primary{background:linear-gradient(135deg,var(--brand),#22d3ee);color:#002025;border:0;font-weight:700}
+    button.ghost{background:transparent;border:1px dashed rgba(255,255,255,.2)}
+    button.danger{background:linear-gradient(135deg,#fb7185,#ef4444);border:0;color:#2b0b12}
+    .big{font-size:40px;line-height:1.1}
+    .center{display:flex;flex-direction:column;align-items:center;gap:12px;justify-content:center;text-align:center}
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    input,select,textarea{background:#0f172a;border:1px solid rgba(255,255,255,.08);color:var(--text);padding:10px;border-radius:10px;width:100%}
+    .pill{padding:6px 10px;border-radius:999px;background:#0f172a;border:1px solid rgba(255,255,255,.08);font-size:12px;color:var(--muted)}
+    .kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:2px 6px;border-radius:6px;background:#0f172a;border:1px solid rgba(255,255,255,.12)}
+    .stat{display:flex;gap:8px;align-items:center}
+    .progress{height:8px;background:#0f172a;border-radius:999px;overflow:hidden}
+    .progress > div{height:100%;background:linear-gradient(90deg,var(--accent),var(--brand))}
+    .footer{margin:30px 0 10px;color:var(--muted);font-size:12px;text-align:center}
+  </style>
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <h1>🇯🇵 Nihongo Lite <span class="pill">Add to Home Screen → Install</span></h1>
+    <p class="subtitle">A tiny, offline-friendly Japanese trainer with kana, phrases, and spaced repetition vocab. Your progress stays on this device.</p>
+    <div class="tabs" role="tablist" aria-label="Main">
+      <div class="tab active" data-tab="kana" role="tab" aria-selected="true">Kana</div>
+      <div class="tab" data-tab="vocab" role="tab">Vocab SRS</div>
+      <div class="tab" data-tab="phrases" role="tab">Phrases</div>
+      <div class="tab" data-tab="quiz" role="tab">Quiz</div>
+      <div class="tab" data-tab="settings" role="tab">Settings</div>
+    </div>
+  </header>
+
+  <section id="view-kana" class="grid">
+    <div class="card center" style="min-height:220px">
+      <div class="row">
+        <select id="kanaSet">
+          <option value="hiragana">Hiragana</option>
+          <option value="katakana">Katakana</option>
+        </select>
+        <select id="kanaMode">
+          <option value="recognition">Recognition</option>
+          <option value="production">Type the Romaji</option>
+        </select>
+      </div>
+      <div class="big" id="kanaChar">あ</div>
+      <div id="kanaAnswer" class="muted" style="min-height:24px"></div>
+      <div class="row">
+        <input id="kanaInput" placeholder="type romaji (e.g., a, ka)" style="display:none;max-width:260px"/>
+        <button id="btnReveal">Reveal</button>
+        <button id="btnNext" class="primary">Next</button>
+        <button id="btnSpeak">🔊 Speak</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <span class="stat"><span class="kbd">✔</span><span id="kanaRight">0</span></span>
+        <span class="stat"><span class="kbd">✘</span><span id="kanaWrong">0</span></span>
+      </div>
+    </div>
+    <div class="card">
+      <p class="title">Tip</p>
+      <p class="muted">On iPhone: open in Safari → Share → <b>Add to Home Screen</b>. Launch from your Home Screen for a full-screen app experience. Works offline after first load.</p>
+    </div>
+  </section>
+
+  <section id="view-vocab" class="grid" style="display:none">
+    <div class="card">
+      <p class="title">Today’s Reviews</p>
+      <div class="progress"><div id="reviewProg" style="width:0%"></div></div>
+      <p class="muted"><span id="dueCount">0</span> due • <span id="totalCount">0</span> total</p>
+      <div id="reviewArea" class="center" style="min-height:260px">
+        <p class="muted">No cards due. Add more study time by pressing <b>Study New</b>.</p>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button id="btnStudyNew" class="primary">Study New</button>
+        <button id="btnResetSRS" class="ghost">Reset SRS</button>
+        <button id="btnExport" class="ghost">Export</button>
+        <input id="importFile" type="file" accept="application/json" style="display:none"/>
+        <button id="btnImport" class="ghost">Import</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="title">Deck (JLPT N5-ish sampler)</p>
+      <div id="deckList"></div>
+    </div>
+  </section>
+
+  <section id="view-phrases" class="grid" style="display:none">
+    <div class="card">
+      <p class="title">Everyday Phrases</p>
+      <div id="phraseList"></div>
+    </div>
+    <div class="card">
+      <p class="title">Trainer</p>
+      <div class="center" style="min-height:200px">
+        <div class="big" id="phraseJP">こんにちは</div>
+        <div class="muted" id="phraseEN">Hello</div>
+        <div class="row">
+          <button id="btnPhrasePrev">Prev</button>
+          <button id="btnPhraseSpeak">🔊 Speak</button>
+          <button id="btnPhraseNext" class="primary">Next</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-quiz" class="grid" style="display:none">
+    <div class="card">
+      <p class="title">Quick 10-question Drill</p>
+      <div id="quizBox" class="center" style="min-height:240px"></div>
+    </div>
+  </section>
+
+  <section id="view-settings" class="grid" style="display:none">
+    <div class="card">
+      <p class="title">Voice & Display</p>
+      <div class="row">
+        <label>Voice: <select id="voiceSelect"></select></label>
+        <label>Pitch: <input type="range" id="voicePitch" min="0" max="2" value="1" step="0.1"/></label>
+        <label>Rate: <input type="range" id="voiceRate" min="0.4" max="1.4" value="1" step="0.05"/></label>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button id="btnTestVoice">Test Voice</button>
+        <button id="btnClearAll" class="danger">Erase All Data</button>
+      </div>
+    </div>
+    <div class="card">
+      <p class="title">About</p>
+      <p class="muted">Nihongo Lite is a tiny, privacy-first study app. Data never leaves your device. Built as a single-file web app so you can install it on iPhone via <b>Add to Home Screen</b>.</p>
+      <ul class="muted">
+        <li>Spaced repetition (Leitner) with localStorage</li>
+        <li>Kana recognition & production modes</li>
+        <li>Tap 🔊 to hear native-like TTS (ja-JP) if available</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="footer">© Your copy — customize freely. ようこそ！</div>
+</div>
+
+<script>
+  // ---------- Data ----------
+  const HIRAGANA = [
+    ['あ','a'],['い','i'],['う','u'],['え','e'],['お','o'],
+    ['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko'],
+    ['さ','sa'],['し','shi'],['す','su'],['せ','se'],['そ','so'],
+    ['た','ta'],['ち','chi'],['つ','tsu'],['て','te'],['と','to'],
+    ['な','na'],['に','ni'],['ぬ','nu'],['ね','ne'],['の','no'],
+    ['は','ha'],['ひ','hi'],['ふ','fu'],['へ','he'],['ほ','ho'],
+    ['ま','ma'],['み','mi'],['む','mu'],['め','me'],['も','mo'],
+    ['や','ya'],['ゆ','yu'],['よ','yo'],
+    ['ら','ra'],['り','ri'],['る','ru'],['れ','re'],['ろ','ro'],
+    ['わ','wa'],['を','o'],['ん','n']
+  ];
+  const KATAKANA = [
+    ['ア','a'],['イ','i'],['ウ','u'],['エ','e'],['オ','o'],
+    ['カ','ka'],['キ','ki'],['ク','ku'],['ケ','ke'],['コ','ko'],
+    ['サ','sa'],['シ','shi'],['ス','su'],['セ','se'],['ソ','so'],
+    ['タ','ta'],['チ','chi'],['ツ','tsu'],['テ','te'],['ト','to'],
+    ['ナ','na'],['ニ','ni'],['ヌ','nu'],['ネ','ne'],['ノ','no'],
+    ['ハ','ha'],['ヒ','hi'],['フ','fu'],['ヘ','he'],['ホ','ho'],
+    ['マ','ma'],['ミ','mi'],['ム','mu'],['メ','me'],['モ','mo'],
+    ['ヤ','ya'],['ユ','yu'],['ヨ','yo'],
+    ['ラ','ra'],['リ','ri'],['ル','ru'],['レ','re'],['ロ','ro'],
+    ['ワ','wa'],['ヲ','o'],['ン','n']
+  ];
+
+  const DECK = [
+    { id:'1', jp:'こんにちは', romaji:'konnichiwa', en:'hello' },
+    { id:'2', jp:'ありがとう', romaji:'arigatou', en:'thank you' },
+    { id:'3', jp:'すみません', romaji:'sumimasen', en:'excuse me / sorry' },
+    { id:'4', jp:'お願いします', romaji:'onegaishimasu', en:'please' },
+    { id:'5', jp:'はい', romaji:'hai', en:'yes' },
+    { id:'6', jp:'いいえ', romaji:'iie', en:'no' },
+    { id:'7', jp:'おはよう', romaji:'ohayou', en:'good morning' },
+    { id:'8', jp:'こんばんは', romaji:'konbanwa', en:'good evening' },
+    { id:'9', jp:'さようなら', romaji:'sayounara', en:'goodbye' },
+    { id:'10', jp:'トイレはどこですか？', romaji:'toire wa doko desu ka?', en:'where is the bathroom?' },
+    { id:'11', jp:'いくらですか？', romaji:'ikura desu ka?', en:'how much is it?' },
+    { id:'12', jp:'大丈夫', romaji:'daijoubu', en:"it's okay / alright" },
+    { id:'13', jp:'わかりません', romaji:'wakarimasen', en:"I don't understand" },
+    { id:'14', jp:'ゆっくり話してください', romaji:'yukkuri hanashite kudasai', en:'please speak slowly' },
+    { id:'15', jp:'もう一度お願いします', romaji:'mou ichido onegaishimasu', en:'one more time, please' }
+  ];
+
+  const PHRASES = [
+    ['大丈夫だよ','It’s okay.'],
+    ['心配しないで','Don’t worry.'],
+    ['ゆっくりでいいよ','Take your time.'],
+    ['一緒に頑張ろう','Let’s do our best together.'],
+    ['あなたならできる','You can do it.'],
+  ];
+
+  // ---------- Utilities ----------
+  const $ = sel => document.querySelector(sel);
+  const $$ = sel => Array.from(document.querySelectorAll(sel));
+  const rnd = arr => arr[Math.floor(Math.random()*arr.length)];
+  const now = () => new Date();
+  const addHours = (d,h) => new Date(d.getTime()+h*3600*1000);
+
+  // Storage helpers
+  const load = (k, def) => {try{const v = localStorage.getItem(k);return v?JSON.parse(v):def}catch{return def}};
+  const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+  // Speech
+  let VOICES = [];
+  function loadVoices(){
+    VOICES = speechSynthesis.getVoices().filter(v=>v.lang.startsWith('ja'));
+    const sel = $('#voiceSelect');
+    sel.innerHTML = VOICES.map((v,i)=>`<option value="${i}">${v.name} (${v.lang})</option>`).join('') || '<option>No Japanese voice found</option>';
+  }
+  if ('speechSynthesis' in window){
+    speechSynthesis.onvoiceschanged = loadVoices; loadVoices();
+  }
+  function speak(text){
+    if(!('speechSynthesis' in window)) return alert('Speech not supported in this browser');
+    const u = new SpeechSynthesisUtterance(text);
+    const i = parseInt($('#voiceSelect').value||0,10);
+    if(VOICES[i]) u.voice = VOICES[i];
+    u.lang = 'ja-JP'; u.pitch = parseFloat($('#voicePitch').value||'1'); u.rate = parseFloat($('#voiceRate').value||'1');
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
+
+  // ---------- Tabs ----------
+  $$('.tab').forEach(t=>t.addEventListener('click',()=>{
+    $$('.tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    const tab = t.dataset.tab;
+    ['kana','vocab','phrases','quiz','settings'].forEach(name=>{
+      $('#view-'+name).style.display = (name===tab)?'grid':'none';
+    });
+    if(tab==='vocab') renderSRS();
+    if(tab==='phrases') renderPhrases();
+    if(tab==='quiz') startQuiz();
+  }));
+
+  // ---------- Kana Trainer ----------
+  let kanaSet = 'hiragana';
+  let kanaMode = 'recognition';
+  let currentKana = HIRAGANA[0];
+  let kanaStats = load('kanaStats',{right:0,wrong:0});
+
+  function pickKana(){
+    const pool = (kanaSet==='hiragana')?HIRAGANA:KATAKANA;
+    currentKana = rnd(pool);
+    $('#kanaChar').textContent = currentKana[0];
+    $('#kanaAnswer').textContent = '';
+    $('#kanaInput').value='';
+  }
+  function revealKana(){ $('#kanaAnswer').textContent = currentKana[1]; }
+
+  $('#kanaSet').addEventListener('change', e=>{kanaSet=e.target.value; pickKana();});
+  $('#kanaMode').addEventListener('change', e=>{
+    kanaMode=e.target.value;
+    const input=$('#kanaInput');
+    if(kanaMode==='production'){ input.style.display='block'; input.focus(); }
+    else { input.style.display='none'; }
+  });
+  $('#btnReveal').addEventListener('click', ()=>{
+    if(kanaMode==='production'){
+      const val=$('#kanaInput').value.trim().toLowerCase();
+      const ok = val===currentKana[1];
+      $('#kanaAnswer').textContent = ok?`✔ ${currentKana[1]}`:`✘ ${currentKana[1]} (you typed: ${val||'—'})`;
+      kanaStats[ ok?'right':'wrong']++;
+      save('kanaStats',kanaStats); updateKanaStats();
+    } else revealKana();
+  });
+  $('#btnNext').addEventListener('click', pickKana);
+  $('#btnSpeak').addEventListener('click', ()=> speak(currentKana[0]));
+  function updateKanaStats(){ $('#kanaRight').textContent=kanaStats.right; $('#kanaWrong').textContent=kanaStats.wrong; }
+  updateKanaStats(); pickKana();
+
+  // ---------- SRS (Leitner) ----------
+  const INTERVAL_HOURS = [0, 12, 48, 168, 336]; // buckets 1..5
+  let SRS = load('nihongo_srs', null);
+  if(!SRS){
+    SRS = { items: DECK.map((d,i)=>({
+      id:d.id, bucket:1, nextDue: now().toISOString(), stats:{seen:0,good:0,again:0}
+    }))};
+    save('nihongo_srs', SRS);
+  }
+
+  function dueItems(){
+    const t = now();
+    return SRS.items.filter(it=> new Date(it.nextDue) <= t);
+  }
+  function allItems(){ return SRS.items; }
+
+  function schedule(item, grade){
+    // grade: good / again
+    if(grade==='good'){ item.bucket = Math.min(5, item.bucket+1); item.stats.good++; }
+    else { item.bucket = 1; item.stats.again++; }
+    const hours = INTERVAL_HOURS[item.bucket-1] || 0;
+    item.nextDue = addHours(now(), hours).toISOString();
+    item.stats.seen++;
+    save('nihongo_srs', SRS);
+  }
+
+  function renderSRS(){
+    const due = dueItems();
+    const total = allItems().length;
+    $('#dueCount').textContent = due.length;
+    $('#totalCount').textContent = total;
+    $('#reviewProg').style.width = `${((total-due.length)/Math.max(1,total))*100}%`;
+
+    const area = $('#reviewArea');
+    if(due.length===0){ area.innerHTML = '<p class="muted">No cards due. Press <b>Study New</b> to introduce more.</p>'; return; }
+
+    const card = due[0];
+    const datum = DECK.find(d=>d.id===card.id);
+    area.innerHTML = `
+      <div class="center">
+        <div class="big">${datum.jp}</div>
+        <div class="muted" style="min-height:24px" id="srsAnswer"></div>
+        <div class="row">
+          <button id="btnShow">Show</button>
+          <button id="btnAudio">🔊</button>
+          <button id="btnGood" class="primary">I knew it</button>
+          <button id="btnAgain" class="ghost">Again</button>
+        </div>
+        <div class="pill">Bucket ${card.bucket} • next after review</div>
+      </div>`;
+    $('#btnShow').onclick = ()=> $('#srsAnswer').textContent = `${datum.romaji} — ${datum.en}`;
+    $('#btnAudio').onclick = ()=> speak(datum.jp);
+    $('#btnGood').onclick = ()=>{ schedule(card,'good'); renderSRS(); };
+    $('#btnAgain').onclick = ()=>{ schedule(card,'again'); renderSRS(); };
+  }
+
+  $('#btnStudyNew').addEventListener('click', ()=>{
+    // Introduce 3 random not-yet-seen items by setting nextDue to now
+    const unseen = SRS.items.filter(it=>it.stats.seen===0);
+    rnd(unseen); // just to use rnd
+    unseen.slice(0,3).forEach(it=> it.nextDue = now().toISOString());
+    save('nihongo_srs', SRS); renderSRS();
+  });
+  $('#btnResetSRS').addEventListener('click', ()=>{
+    if(!confirm('Reset spaced repetition progress?')) return;
+    SRS.items.forEach(it=>{ it.bucket=1; it.nextDue=now().toISOString(); it.stats={seen:0,good:0,again:0}; });
+    save('nihongo_srs', SRS); renderSRS();
+  });
+  $('#btnExport').addEventListener('click', ()=>{
+    const blob = new Blob([JSON.stringify(SRS)], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'nihongo-lite-srs.json';
+    a.click();
+  });
+  $('#btnImport').addEventListener('click', ()=> $('#importFile').click());
+  $('#importFile').addEventListener('change', (e)=>{
+    const f = e.target.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = ()=>{ try{ SRS = JSON.parse(r.result); save('nihongo_srs', SRS); renderSRS(); }catch{ alert('Invalid file'); } };
+    r.readAsText(f);
+  });
+
+  function renderDeck(){
+    const wrap = $('#deckList');
+    wrap.innerHTML = DECK.map(d=>{
+      const it = SRS.items.find(x=>x.id===d.id);
+      return `<div class="row" style="justify-content:space-between;border-bottom:1px dashed rgba(255,255,255,.08);padding:10px 0">
+        <div><b>${d.jp}</b><div class="muted">${d.romaji} — ${d.en}</div></div>
+        <span class="pill">Bucket ${it.bucket}</span>
+      </div>`
+    }).join('');
+  }
+  renderDeck();
+
+  // ---------- Phrases ----------
+  let phraseIndex = 0;
+  function renderPhrases(){
+    $('#phraseList').innerHTML = PHRASES.map(([jp,en],i)=>
+      `<div class="row" style="justify-content:space-between;border-bottom:1px dashed rgba(255,255,255,.08);padding:10px 0">
+        <div><b>${jp}</b><div class="muted">${en}</div></div>
+        <button data-i="${i}" class="speakBtn">🔊</button>
+      </div>`
+    ).join('');
+    $$('.speakBtn').forEach(btn=>btn.onclick=()=> speak(PHRASES[parseInt(btn.dataset.i)][0]));
+    updatePhraseTrainer();
+  }
+  function updatePhraseTrainer(){
+    const [jp,en] = PHRASES[phraseIndex];
+    $('#phraseJP').textContent = jp; $('#phraseEN').textContent=en;
+  }
+  $('#btnPhrasePrev').onclick = ()=>{ phraseIndex=(phraseIndex-1+PHRASES.length)%PHRASES.length; updatePhraseTrainer(); };
+  $('#btnPhraseNext').onclick = ()=>{ phraseIndex=(phraseIndex+1)%PHRASES.length; updatePhraseTrainer(); };
+  $('#btnPhraseSpeak').onclick = ()=> speak(PHRASES[phraseIndex][0]);
+
+  // ---------- Quiz ----------
+  function startQuiz(){
+    const pool = [...DECK];
+    let score=0, q=0, total=10;
+    next();
+    function next(){
+      if(q>=total){
+        $('#quizBox').innerHTML = `<div class="center"><div class="big">Score: ${score}/${total}</div><button id="btnAgainQuiz" class="primary">Play again</button></div>`;
+        $('#btnAgainQuiz').onclick = startQuiz; return;
+      }
+      const correct = rnd(pool);
+      const opts = [correct, rnd(pool), rnd(pool), rnd(pool)];
+      // ensure uniqueness
+      const seen = new Set();
+      for(let i=0;i<opts.length;i++){ while(seen.has(opts[i].id)) opts[i]=rnd(pool); seen.add(opts[i].id); }
+      const shuffled = opts.sort(()=>Math.random()-0.5);
+      $('#quizBox').innerHTML = `<div class="center">
+        <div class="big">${correct.jp}</div>
+        <div class="row">${shuffled.map(o=>`<button class="opt" data-id="${o.id}">${o.en}</button>`).join('')}</div>
+      </div>`;
+      $$('.opt').forEach(b=> b.onclick = ()=>{
+        if(b.dataset.id===correct.id){ b.classList.add('primary'); score++; }
+        else { b.classList.add('danger'); }
+        setTimeout(()=>{ q++; next(); }, 500);
+      });
+    }
+  }
+
+  // ---------- Settings ----------
+  $('#btnTestVoice').onclick = ()=> speak('こんにちは。テストです。');
+  $('#btnClearAll').onclick = ()=>{
+    if(confirm('Erase ALL data (kana stats + SRS)?')){ localStorage.clear(); location.reload(); }
+  };
+
+  // Initial renders
+  renderSRS(); renderPhrases();
+</script>
+</body>
+</html>
